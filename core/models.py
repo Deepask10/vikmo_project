@@ -1,5 +1,4 @@
 
-
 # Create your models here.
 from django.db import models
 import uuid
@@ -42,7 +41,7 @@ class Order(models.Model):
         ('Delivered', 'Delivered'),
     ]
 
-    order_number = models.CharField(max_length=50, unique=True, default=uuid.uuid4)
+    order_number = models.UUIDField(default=uuid.uuid4, editable=False)
     dealer = models.ForeignKey(Dealer, on_delete=models.PROTECT)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Draft')
     created_at = models.DateTimeField(auto_now_add=True)
